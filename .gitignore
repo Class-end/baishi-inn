@@ -1,0 +1,13 @@
+# Generated samples and local installations
+/examples/workshop/result/
+/.agents/
+/.codex/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+/dist/
+*.zip

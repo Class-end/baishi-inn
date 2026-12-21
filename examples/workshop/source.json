@@ -1,0 +1,7 @@
+{
+  "confirmed": [
+    {"id": "WS-13", "day": "周六", "time": "10:00", "room": "青竹室"},
+    {"id": "WS-28", "day": "周日", "time": "14:30", "room": "木棉室"}
+  ],
+  "change": {"id": "WS-28", "previous_room": "白桦室"}
+}
