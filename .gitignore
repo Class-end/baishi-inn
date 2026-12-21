@@ -11,3 +11,9 @@ __pycache__/
 Thumbs.db
 /dist/
 *.zip
+
+# Machine-local overrides and run logs (keep shared settings and fixtures visible)
+/.claude/settings.local.json
+/CLAUDE.local.md
+/*.log
+/logs/*.log

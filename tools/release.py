@@ -2,12 +2,14 @@
 
 import argparse
 from hashlib import sha256
+from html import unescape
 from io import BytesIO
 from pathlib import Path
 import re
 import struct
 import subprocess
 import sys
+from unicodedata import normalize
 from urllib.parse import unquote
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import zlib
@@ -55,6 +57,47 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
+# Keep checks on the same text that goes into the archives, before link diagnostics.
+EMAIL = re.compile(r"[\w.+%-]{1,64}@(?:[a-z0-9-]+\.)+[a-z]{2,}(?![a-z0-9-])", re.I)
+PHONE = re.compile(
+    r"(?<![a-z0-9])(?:"
+    r"(?:86[ -]?)?1[3-9]\d[ -]?\d{4}[ -]?\d{4}"  # mainland mobile
+    r"|(?:\(0\d{2,3}\)|0\d{2,3})[ -]?\d{7,8}"    # landline with area code
+    r"|\+[1-9](?:[ ().-]*\d){7,14}"               # international prefix
+    r"|(?:tel|sms):\s*[\d(](?:[ ()-]*\d){6,14}"
+    r")(?![a-z0-9])", re.I
+)
+# Require a labelled ID or a direct contact route, not a service name alone.
+ID_SEP = r"""["'`]?[ \t]*[:=][ \t]*["'`]?"""
+SOCIAL = re.compile(
+    rf"(?<![a-z0-9])(?:微信|WeChat)(?:(?:号|\s*ID)(?:{ID_SEP}|\s+)|{ID_SEP})"
+    r"[a-z][a-z0-9_-]{5,19}(?![a-z0-9_-])"
+    rf"|(?<![a-z0-9])QQ(?:号码?)?(?:{ID_SEP}|\s+)[1-9]\d{{4,11}}(?!\d|\.\d)"
+    r"|(?<![a-z0-9.-])(?:https?://)?(?:"
+    r"(?:weixin\.qq\.com/r|u\.wechat\.com|work\.weixin\.qq\.com/ca|qm\.qq\.com/q)/[\w-]+"
+    r"|wpa\.qq\.com/msgrd\?[^\s]*\buin=\d+|qm\.qq\.com/cgi-bin/qm/qr\?|wa\.me/\d+"
+    r"|(?:t|telegram)\.me/(?!share/|proxy\b)[a-z][a-z0-9_]{4,})"
+    r"|(?:weixin://dl/chat\?|mqqwpa://im/chat\?)[^\s]+", re.I
+)
+
+
+def check_contacts(name, text):
+    """Flag likely contacts without logging the value or the source line."""
+    for number, line in enumerate(text.splitlines(), 1):
+        line = normalize("NFKC", unescape(unquote(line)))
+        if "@" in line:
+            for match in EMAIL.finditer(line):
+                address = match.group().lower()
+                if address.endswith("@users.noreply.github.com") or address == "noreply@github.com":
+                    continue
+                raise SystemExit(f"{name}:{number}: possible email")
+            line = EMAIL.sub(" ", line)  # A GitHub account ID can resemble a phone number.
+        if PHONE.search(line):
+            raise SystemExit(f"{name}:{number}: possible phone")
+        if SOCIAL.search(line):
+            raise SystemExit(f"{name}:{number}: possible social contact")
+
+
 def read_tree():
     files = {}
     for name in SOURCE:
@@ -64,6 +107,7 @@ def read_tree():
         require(files[name], f"Empty file: {name}")
         if name not in IMAGES and name not in GIFS:
             text = files[name].decode("utf-8")
+            check_contacts(name, text)
             require(not text.startswith("\ufeff"), f"UTF-8 BOM: {name}")
             require("\r" not in text and text.endswith("\n"), f"Expected LF: {name}")
     print(f"PASS {len(files) - len(IMAGES) - len(GIFS)} UTF-8 texts with LF")
