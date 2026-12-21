@@ -22,7 +22,7 @@ The 25-second animation uses fictional dialogue. It contains no screen recording
 
 Local tests covered explicit loading in Codex and skill discovery in OpenClaw. For the other six clients, tests covered file layout and references only.
 
-1. Under **Releases → Assets**, download **`baishi-inn-0.1.0-skill.zip`**. Extract the entire `baishi-inn/` folder, including `agents/` and `references/`.
+1. [Download the v0.1.0 pre-release skill ZIP](https://github.com/Class-end/baishi-inn/releases/download/v0.1.0/baishi-inn-0.1.0-skill.zip) or select **`baishi-inn-0.1.0-skill.zip`** under Assets on the [release page](https://github.com/Class-end/baishi-inn/releases/tag/v0.1.0). Extract the entire `baishi-inn/` folder, including `agents/` and `references/`.
 2. For Codex, copy that folder into `.agents/skills/` at the project root. Look for `.agents/skills/baishi-inn/SKILL.md`. **Choose one location per client.** If a copy already exists, check its source and preserve local edits.
 3. Open the project and try this request.
 
@@ -91,7 +91,29 @@ The author kept RC-15 intact and changed only the hall for RC-18. Its time staye
 
 [![Meet the twelve members of the Baishi Inn crew. Open the illustrated guide to see each person at work.](docs/crew/overview.png)](docs/crew.md)
 
-The [illustrated guide](docs/crew.md) uses fictional dialogue. In a live task, the coordinator connects each relevant role to a real worker and assignment. When a handoff changes the next step, the update names the recipient and the evidence. Ask for plain job titles or a progress summary in an existing project record if you prefer.
+<details>
+<summary>Open the roster and meet the twelve people behind Baishi Inn</summary>
+
+The lines here and in the [illustrated guide (Chinese)](docs/crew.md) are fictional examples. Live handoffs follow the facts, with no scripted greetings.
+
+| Crew member | Knack | A line you might hear |
+| --- | --- | --- |
+| 大掌柜 · Innkeeper | Calmly assigns work and checks the result | “I can share the work. The final call is mine.” |
+| 豆堂倌 · Runner | Quick to track down past cases | “Found the old order! The header’s changed.” |
+| 老灶头 · Cook | Works fast and tests each fix | “Works here. Give it a tougher test, will you?” |
+| 铁账房 · Accountant | Checks every unit before adding up | “Six yuan per crate or per trip?” |
+| 王库头 · Storekeeper | Checks what the recipient actually gets | “We’ve got the new copy. Do the guests?” |
+| 桂采办 · Buyer | A shrewd reader of quotes | “Good price. Let’s see the fine print.” |
+| 刁食客 · Reviewer | Spots mix-ups from the guest’s side | “Both halls are full. Is everyone in the right one?” |
+| 鲁匠头 · Carpenter | Tests new interfaces with old inputs | “Will the new tenon fit the old mortise?” |
+| 青饰匠 · Designer | Has an eye for small-screen layouts | “On a phone, can you tell which dish that price goes with?” |
+| 陈文书 · Scribe | Weighs every word against the source | “The receipt says ‘accepted.’ That’s a long way from ‘done.’” |
+| 张补锅 · Tinker | Coolly traces a failure to its source | “Check the receipt before we charge them twice.” |
+| 吴章法 · Editor | Tests old rules against counterexamples | “It worked this time. Will it work next time?” |
+
+</details>
+
+In a live task, the coordinator connects each relevant role to a real worker and assignment. When a handoff changes the next step, the update names the recipient and the evidence. Ask for plain job titles or a progress summary in an existing project record if you prefer.
 
 See the [role roster](skills/baishi-inn/references/people.md) and [coordination rules](skills/baishi-inn/references/team.md).
 
