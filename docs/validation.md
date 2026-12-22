@@ -22,6 +22,49 @@
 
 [检查器](../tests/check_experience.py)核对[随版案例](../skills/baishi-inn/references/experience.md)的编号，复算工坊、装车和运费示例，并比对正文中的指定时间、箱数、金额和供方选择。将 BS-003 的 101.00 元改成 100.00 元会阻止构建。草稿检查会拒收仅含不可见字符的必填内容，并提示部分点分号码和本机路径。三条示范由维护者合成。案例正文与本次条件是否相符、草稿能否公开和收录，仍需按[投稿与验收说明](experience.md)人工复核。本轮未测真实社区采纳或效率收益。
 
+## 一元错价复验
+
+[首页的模拟采购表](../README.md#供应商选对了报价表为什么还要退回)用的是[经验簿 BS-003](../skills/baishi-inn/references/experience.md)的报价。两行的供方都选对了，但第二行把乙的含运价少写了 1 元。复核者按原单重算，发现第 5 个要另起一箱，货款 93 元加上两箱运费 8 元，合计 101 元。
+
+**发布前的实际分工。** 复核者在临时副本里把这笔金额改成 100.00 元，发现检查器只验证算例，没对照读者看到的数字。经办人补上正文核对，复核者用原错例和正确稿再验，打包人从交付包核对产物。两版原件都写对了，错价仅用于测试，未实际采购。
+
+| 源码副本 | 正文中乙的总价 | 检查结果 | 全新输出目录中的构建结果 |
+| --- | ---: | --- | --- |
+| 发布前内部稿 | 101.00 元 | 通过 | 两份 ZIP 和校验清单 |
+| 同份内部稿，人为改错 | 100.00 元 | **误放行** | 两份 ZIP 都含错价 |
+| v0.3.0 正式稿 | 101.00 元 | 通过 | 两份 ZIP 和校验清单 |
+| 同份正式稿，人为改错 | 100.00 元 | **拒收** | 没有生成附件 |
+
+### 自己复跑
+
+解压 [v0.3.0 源码包](https://github.com/Class-end/baishi-inn/releases/download/v0.3.0/baishi-inn-0.3.0-source.zip)，在包含 `tests/` 的根目录用 Python 3.9 或更新版本执行。无需安装技能或调用模型。
+
+```sh
+python -B -X utf8 tests/check_experience.py
+```
+
+第一行应为 `PASS printed case values and incorrect quote rejection`。它先核对正确稿，再在内存中把 101.00 改成 100.00。两项判断都符合预期才会打印这行，原文件保持不变。
+
+要观察打包被拦下，可另解压一份干净的源码副本。只在副本的 `skills/baishi-inn/references/experience.md` 中把 BS-003 的 `101.00` 改为 `100.00`，保存为 UTF-8、LF 换行。运行 `python -B -X utf8 tools/release.py --build`，预期退出码为 1，关键输出如下。
+
+```text
+FAIL BS-003 check printed quote and totals
+tests/check_experience.py failed. No archives written.
+```
+
+本次用 Windows、Python 3.9.6 分别复跑了四组。内部稿未发行，公开源码能复跑表中后两组。检查器只核对固定示例，其他报价仍需按合同复核。这组对照比较的是检查器修订前后的行为，未测不同模型的准确率或耗时。
+
+### Replay the quote check
+
+The [quote on the homepage](../README.en.md#both-supplier-picks-were-right-why-send-the-quote-back) uses fictional prices. A reviewer changed the printed total in a temporary copy. The old checker recomputed the example but missed the altered text. The author added a check against the printed amounts. The reviewer retested the original mistake and a clean copy.
+
+| Copy tested | Original CNY 101.00 | Altered CNY 100.00 |
+| --- | --- | --- |
+| Internal draft | Build passed | Both ZIPs contained the error |
+| Published v0.3.0 | Build passed | Build stopped before writing either ZIP |
+
+All four runs used Windows and Python 3.9.6. Only the second row is available publicly. Extract the [v0.3.0 source ZIP](https://github.com/Class-end/baishi-inn/releases/download/v0.3.0/baishi-inn-0.3.0-source.zip) and run `python -B -X utf8 tests/check_experience.py` from its root. The first PASS confirms both acceptance of the original and rejection of a modified in-memory copy. To test the build, extract a fresh copy, change only `101.00` to `100.00` in `skills/baishi-inn/references/experience.md`, preserve UTF-8 and LF, then run `python -B -X utf8 tools/release.py --build`. Expect exit code 1 and no archives. This checks a fixed example, without calling a model.
+
 ## 赶集装车
 
 从[练习说明](../examples/dispatch/TASK.md)开始。给执行者分轮提供任务，留到交件后再看[检查器](../tests/check_dispatch.py)。在源码根目录使用 Python 3.9 或更新版本执行下列命令。

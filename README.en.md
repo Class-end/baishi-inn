@@ -2,11 +2,53 @@
 
 # Baishi Inn · 百事客栈
 
-**A Chinese-language Agent Skill that shows who took each assignment, what came back for revision and who checked the fix.** The innkeeper handles small tasks directly.
+**A Chinese-language Agent Skill for multi-agent work in Codex.** Tell the innkeeper what you need. It assigns the work, asks a separate reviewer to check the result against the source, and sends mistakes back to the author. The reviewer checks the fix before delivery.
 
-[简体中文](README.md) · [Install](#install) · [Client guide](docs/clients.en.md) · [Try it](#try-the-handoff) · [Market day](examples/dispatch/TASK.md) · [Four exercises (Chinese)](docs/acceptance-scenarios.md) · [Meet the twelve](#meet-the-twelve) · [Project reuse](#what-the-project-can-reuse) · [FAQ](#limits-and-faq) · [Validation](docs/validation.md)
+[简体中文](README.md) · [Install](#install) · [Try it](#try-the-handoff) · [Client guide](docs/clients.en.md) · [Meet the twelve](#meet-the-twelve) · [Project reuse](#what-the-project-can-reuse) · [FAQ](#limits-and-faq) · [Validation](docs/validation.md)
 
-**0.3.0 · [Casebook](docs/experience.md#english) × [Market day (Chinese)](examples/dispatch/TASK.md)**　Two trips can carry 11 boxes. Why might 11 boxes still not fit? Follow three rounds of planning to see what changes when each order must stay together and which earlier checks still hold.
+The innkeeper handles small tasks directly. Independent review requires a host that can assign another worker. When working alone, the innkeeper labels self-checks and any outstanding review.
+
+## Both supplier picks were right. Why send the quote back?
+
+Supplier A charges CNY 19.80 per item, shipping included. B charges CNY 18.60 per item plus CNY 4 per box of up to four items, including partial boxes. **Checking only the winner misses a one-yuan error.**
+
+| Quantity | Draft | Independent check, in CNY | Decision |
+| --- | --- | --- | --- |
+| 4 | Pick B. B costs 78.40 | A 79.20, B 74.40 + 4 = 78.40 | Keep the row |
+| 5 | Pick A. B costs 100.00 | A 99.00, B 93 + 8 = **101.00** | Correct B’s total only. Keep A |
+
+**Reviewer to author** (translated from a real review of fictional quotes)
+
+> The fifth item needs a second box. B charges 93 yuan for the goods and 8 for shipping, so the total is 101. You picked the right supplier, but the figure is one yuan short. Send that row back after the fix.
+
+**Recheck passed.** The author corrected only B’s total in the second row. The reviewer checked it against the quote, and the innkeeper kept both recommendations.
+
+<details>
+<summary><strong>Try it in Codex</strong> · Change the shipping terms in a second turn</summary>
+
+After installation, send this request.
+
+```text
+$baishi-inn Check two fictional quotes. A charges CNY 19.80 per item delivered.
+B charges CNY 18.60 per item plus CNY 4 per box. Each box holds up to 4 items.
+The draft says "4 items: pick B, B costs 78.40. 5 items: pick A, B costs 100.00."
+Have a second worker independently check both rows against the quotes.
+Return only mistakes for correction and recheck them. Give me both totals
+and the winner for each quantity in English. No purchases, messages or files.
+```
+
+Then follow up in the same chat.
+
+```text
+B confirms a flat CNY 4 fee per order. The two quantities are alternatives.
+Keep unchanged results. Which recommendation changes, and by how much?
+```
+
+B still wins for four. For five, B now costs CNY 97.00 and beats A by CNY 2.00.
+
+</details>
+
+**This test exposed a real gap in our release checks.** We deliberately changed the printed total in a temporary copy. The earlier check let it into both archives. The fix stopped the build. [See all four runs and replay the current check](docs/validation.md#replay-the-quote-check) · [Original example, BS-003 (Chinese)](skills/baishi-inn/references/experience.md)
 
 ## A room change in six scenes
 
@@ -52,7 +94,7 @@ Expect one line with the ID, day, time and new room. A single worker can handle 
 | Cancel the file and the reminder | Stop those steps and return only what the user still wants. |
 | Receive a late review after a room change | Retain findings only where the original evidence still applies. Recheck the changed session and anything that depends on it. |
 
-From the source root, run `python tests/check_dispatch.py` to try the [three-round exercise checks (Chinese)](docs/validation.md#赶集装车). Prefer to practice in chat? Try the [four short exercises (Chinese)](docs/acceptance-scenarios.md).
+**More examples** · In [Market day (Chinese)](examples/dispatch/TASK.md), two trips can carry 11 boxes. Why might 11 boxes still not fit? Run `python tests/check_dispatch.py` from the source root to try the [three-round checks](docs/validation.md#赶集装车), explore the [Casebook](docs/experience.md#english) or try [four short exercises (Chinese)](docs/acceptance-scenarios.md).
 
 ## Try the handoff
 
