@@ -4,7 +4,9 @@
 
 **A Chinese-language Agent Skill that shows who took each assignment, what came back for revision and who checked the fix.** The innkeeper handles small tasks directly.
 
-[简体中文](README.md) · [Install](#install) · [Client guide](docs/clients.en.md) · [Try it](#try-the-handoff) · [Four exercises (Chinese)](docs/acceptance-scenarios.md) · [Meet the twelve](#meet-the-twelve) · [Project reuse](#what-the-project-can-reuse) · [FAQ](#limits-and-faq) · [Validation](docs/validation.md)
+[简体中文](README.md) · [Install](#install) · [Client guide](docs/clients.en.md) · [Try it](#try-the-handoff) · [Market day](examples/dispatch/TASK.md) · [Four exercises (Chinese)](docs/acceptance-scenarios.md) · [Meet the twelve](#meet-the-twelve) · [Project reuse](#what-the-project-can-reuse) · [FAQ](#limits-and-faq) · [Validation](docs/validation.md)
+
+**0.3.0 · [Casebook](docs/experience.md#english) × [Market day (Chinese)](examples/dispatch/TASK.md)**　Two trips can carry 11 boxes. Why might 11 boxes still not fit? Follow three rounds of planning to see what changes when each order must stay together and which earlier checks still hold.
 
 ## A room change in six scenes
 
@@ -20,9 +22,7 @@ The 25-second animation uses fictional dialogue. It contains no screen recording
 
 **Start with a single project.** Codex is the primary test client. The [guide to eight clients](docs/clients.en.md) includes installation paths and first steps for TRAE, VS Code Copilot, Claude Code and others. The skill needs no Python installation.
 
-**New in 0.1.1**　If the registration record and both results share the same mistake, the workshop checker now identifies the altered original. Try [four short exercises in Chinese](docs/acceptance-scenarios.md) on changing requirements, unavailable tools and conflicting records.
-
-1. Copy the full `skills/baishi-inn/` directory from this source tree or look for **`baishi-inn-0.1.1-skill.zip`** on the [Releases page](https://github.com/Class-end/baishi-inn/releases). If that version is not listed, use this source tree or the local candidate ZIP. Keep the entire `baishi-inn/` folder, including `agents/` and `references/`.
+1. Copy the full `skills/baishi-inn/` directory from this source tree or look for **`baishi-inn-0.3.0-skill.zip`** on the [Releases page](https://github.com/Class-end/baishi-inn/releases). Keep the entire `baishi-inn/` folder, including `agents/` and `references/`.
 2. For Codex, copy that folder into `.agents/skills/` at the project root. Look for `.agents/skills/baishi-inn/SKILL.md`. **Choose one location per client.** If a copy already exists, check its source and preserve local edits.
 3. Open the project and try this request.
 
@@ -35,7 +35,7 @@ Expect one line with the ID, day, time and new room. A single worker can handle 
 <details>
 <summary>Got the source instead, or can't find the skill?</summary>
 
-- `baishi-inn-0.1.1-source.zip` includes the gallery, exercise and build tools. Open its top folder and take `skills/baishi-inn/`. [Verify](docs/validation.md#检查发行物) both named ZIPs against the matching `SHA256SUMS.txt`.
+- `baishi-inn-0.3.0-source.zip` includes the gallery, exercises and build tools. Open its top folder and take `skills/baishi-inn/`. [Verify](docs/validation.md#检查发行物) both named ZIPs against the matching `SHA256SUMS.txt`.
 - GitHub's automatic [Source code (zip / tar.gz)](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives) and **Code → Download ZIP** are repository snapshots outside that checksum list. Use the same `skills/baishi-inn/` subfolder. Skip this if you have already installed the skill.
 - The [SKILL.md preview](skills/baishi-inn/SKILL.md) opens only the entry file. Check for an extra folder level, confirm the open project and follow the [client guide](docs/clients.en.md).
 
@@ -45,11 +45,14 @@ Expect one line with the ID, day, time and new room. A single worker can handle 
 
 | Request | How the coordinator handles it |
 | --- | --- |
+| Every option fails a hard requirement | Explain which requirement rules each option out and suggest the smallest useful next step. Use preferences to rank feasible options. |
 | Edit a single reminder | Return the revised text directly and leave unrelated details alone. |
 | Update a notice and a machine-readable schedule | Assign different files to the authors while the reviewer prepares checks. Validate each file against the same source. |
 | Lose access to the export tool | Check whether an alternative preserves filters, formulas and other requirements. Continue unaffected work and flag anything still unverified. |
 | Cancel the file and the reminder | Stop those steps and return only what the user still wants. |
-| Change rooms after the first draft | Identify affected drafts, resume with the author if available and check the revision against all requirements still in force. |
+| Receive a late review after a room change | Retain findings only where the original evidence still applies. Recheck the changed session and anything that depends on it. |
+
+From the source root, run `python tests/check_dispatch.py` to try the [three-round exercise checks (Chinese)](docs/validation.md#赶集装车). Prefer to practice in chat? Try the [four short exercises (Chinese)](docs/acceptance-scenarios.md).
 
 ## Try the handoff
 
@@ -121,6 +124,8 @@ See the [role roster](skills/baishi-inn/references/people.md) and [coordination 
 
 ## What the project can reuse
 
+The [bundled casebook](skills/baishi-inn/references/experience.md) contains three synthetic examples written by the maintainers. They cover a source and its outputs sharing an error, an order that cannot be split, and the unit used to charge freight. Check the counterexample and verify against the current records. Community submissions are leads. The skill does not automatically run their instructions, save them to memory or upload data. See [how to contribute a case](docs/experience.md#english).
+
 Look for tests, scripts and notes in the authorized project. Check the input version and the circumstances before applying an old rule. In the [workshop example](examples/workshop/source.json), a search for the old room name would flag a perfectly good record.
 
 | Where 白桦室 (Birch Room) appears | Decision |
@@ -146,10 +151,10 @@ python tests/check_workshop.py examples/workshop/result
 
 **Will I see everyone in the sidebar?** The main chat maps roles to actual worker identifiers. Sidebar visibility, cross-session handoffs and background work depend on the [host](skills/baishi-inn/references/host.md).
 
-**Where are the pictures and tests?** The install ZIP contains nine runtime files. Download the source ZIP for the artwork, workshop and build tools.
+**Where are the pictures and tests?** The install ZIP contains ten files including the casebook. Download the source ZIP for the artwork, exercises, three sets of checks and build tools.
 
 ## License, contributions and credits
 
 Licensed under [MIT](LICENSE). Thanks to Dabing's Solo to Team and the projects listed in [Methods and artwork](ACKNOWLEDGEMENTS.md). See [Notices](skills/baishi-inn/NOTICE) and the [Changelog](CHANGELOG.md).
 
-Use [Issues](https://github.com/Class-end/baishi-inn/issues) to report a bug, suggest a feature or share a case. Include the client and version, minimal steps, expected result and actual result. Remove private paths, accounts and customer data. Before submitting changes, run `python tools/release.py` with Python 3.9+ at the repository root.
+Use [Issues](https://github.com/Class-end/baishi-inn/issues) to report a bug, suggest a feature or [share a case](docs/experience.md#english). Include the client and version, minimal steps, expected result and actual result. Remove private paths, accounts and customer data. Before submitting changes, run `python tools/release.py` with Python 3.9+ at the repository root.

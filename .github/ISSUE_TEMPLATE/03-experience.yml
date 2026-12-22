@@ -1,44 +1,47 @@
 name: 分享经验 / Share a case
-description: 提交可复核的做法，供维护者复现。 / Share a practice for review.
+description: 提供一条可复核的线索或一条现有经验的反例。 / Suggest or correct a practice.
 title: "[经验] "
 body:
   - type: markdown
     attributes:
       value: |
-        这里的内容会公开。请用虚构的代号、金额和路径替换真实信息，检查标题和附件。
-        请勿提交联系方式、密钥、私有链接、未脱敏的截图或原始对话。只需最短的文字示例。
+        账号、标题、正文都会公开。请用虚构数据重现，不附原件、截图、真实路径、密钥、联系方式或对话。
+        Your account and text will be public. Share a synthetic example only. Omit attachments and private details.
+  - type: input
+    id: related
+    attributes:
+      label: 关联的经验编号，可留空 / Related ID if any
+      placeholder: BS-002
   - type: textarea
     id: context
     attributes:
-      label: 适用条件 / Context
-      placeholder: 客户端、任务目标、关键条件和模拟输入。
+      label: 适用条件 / When does this apply?
+      placeholder: 目标、影响结果的约束和最小模拟输入。 / Goal, key constraints and sample input.
     validations:
       required: true
   - type: textarea
     id: method
     attributes:
-      label: 做法与结果 / Steps and outcome
-      placeholder: 试过什么？哪一步改变了结果？附能复现的简短步骤。
+      label: 试过的办法 / What did you try?
+      placeholder: 哪一步影响了决定？ / Which step changed the decision?
     validations:
       required: true
   - type: textarea
-    id: evidence
+    id: trial
     attributes:
-      label: 怎样核对 / Evidence
-      placeholder: 列出预期和实得结果，区分实测与猜测。未知请写待验证。
+      label: 预期与实得 / Expected and actual results
+      placeholder: 尚未复现可以写待验证。 / Label unverified suggestions.
     validations:
       required: true
   - type: textarea
-    id: exception
+    id: counter
     attributes:
-      label: 在哪些情况下不再适用 / Limits
-      placeholder: 举一个看似相同却应当得到不同结果的例子。尚未验证也请说明。
-    validations:
-      required: false
+      label: 改哪个条件会失效？ / When would this fail?
+      placeholder: 可选。举一个相似但结论不同的例子。 / Optional counterexample.
   - type: checkboxes
     id: privacy
     attributes:
       label: 公开前检查 / Before posting
       options:
-        - label: 我已检查标题、正文和附件，确认内容可公开。 / I checked that all details are safe to share.
+        - label: 我已检查标题与正文，有权公开并允许项目整理引用示例。 / I checked the content and permit publication and adaptation of this example.
           required: true

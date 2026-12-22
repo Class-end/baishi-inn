@@ -1,5 +1,6 @@
 # Generated samples and local installations
 /examples/workshop/result/
+/examples/dispatch/result/
 /.agents/
 /.codex/
 __pycache__/

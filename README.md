@@ -4,7 +4,9 @@
 
 **一套中文 Agent Skill，让你看见谁接了活、哪一处被退回、改完谁验过。** 小事由大掌柜直接办。
 
-[English](README.en.md) · [快速安装](#安装) · [多客户端指南](docs/clients.md) · [一分钟试用](#一分钟试用) · [四道练习](docs/acceptance-scenarios.md) · [十二人图鉴](#十二人图鉴) · [项目内学习](#项目内学习) · [常见问题](#已知限制与常见问题) · [实测与复跑](docs/validation.md)
+[English](README.en.md) · [快速安装](#安装) · [多客户端指南](docs/clients.md) · [一分钟试用](#一分钟试用) · [赶集装车](examples/dispatch/TASK.md) · [四道练习](docs/acceptance-scenarios.md) · [十二人图鉴](#十二人图鉴) · [项目内学习](#项目内学习) · [常见问题](#已知限制与常见问题) · [实测与复跑](docs/validation.md)
+
+**0.3.0 · [百家经验簿](docs/experience.md) × [赶集装车](examples/dispatch/TASK.md)**　两趟车能装 11 箱，为什么 11 箱货还装不下？跟大掌柜走三轮，看看整单不能拆时该查哪一项，临时调整后哪条旧意见还能用。
 
 ## 协作演示
 
@@ -20,9 +22,7 @@
 
 **首次使用推荐项目安装。** Codex 是主测客户端。[八类客户端指南](docs/clients.md)列出 TRAE、VS Code Copilot、Claude Code 等的安装目录和试用步骤。安装技能无需 Python。
 
-**0.1.1 的变化**　如果有人把报名表和两份结果一起改错，工坊检查器现在会指出哪份原件变了。另有[四道文字练习](docs/acceptance-scenarios.md)，可以试试临时撤回需求、工具缺失或记录冲突。
-
-1. 从源码取出整个 `skills/baishi-inn/`，或在[发布页](https://github.com/Class-end/baishi-inn/releases)选用对应版本的安装包。0.1.1 的安装包名为 **`baishi-inn-0.1.1-skill.zip`**。若页面还没有该版本，请使用本版源码或本地候选包。解压后保留整个 `baishi-inn/`，含 `agents/` 和 `references/`。
+1. 从源码取出整个 `skills/baishi-inn/`，或在[发布页](https://github.com/Class-end/baishi-inn/releases)选用对应版本的安装包。0.3.0 的安装包名为 **`baishi-inn-0.3.0-skill.zip`**。解压后保留整个 `baishi-inn/`，含 `agents/` 和 `references/`。
 2. 在 Codex 项目根目录把该文件夹放进 `.agents/skills/`，确认能看到 `.agents/skills/baishi-inn/SKILL.md`。**同一客户端只选一处安装**。已有同名技能时先核对来源并保留本地改动。
 3. 打开项目，试发下面这句话。
 
@@ -35,7 +35,7 @@ $baishi-inn 把“WS-28 周日 14:30 改到木棉室”写成一句提醒。只�
 <details>
 <summary>下载了源码，或者找不到技能？</summary>
 
-- `baishi-inn-0.1.1-source.zip` 内含图鉴、练习和打包工具。打开解压后的顶层目录，复制 `skills/baishi-inn/` 即可。上面两份命名 ZIP 可用同版 `SHA256SUMS.txt` [核对](docs/validation.md#检查发行物)。
+- `baishi-inn-0.3.0-source.zip` 内含图鉴、练习和打包工具。打开解压后的顶层目录，复制 `skills/baishi-inn/` 即可。上面两份命名 ZIP 可用同版 `SHA256SUMS.txt` [核对](docs/validation.md#检查发行物)。
 - GitHub 自动生成的 [Source code (zip / tar.gz)](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives) 和 **Code → Download ZIP** 是仓库快照，未列入这份校验清单。取其中的 `skills/baishi-inn/` 即可，已安装的无需再复制。
 - [预览 SKILL.md](skills/baishi-inn/SKILL.md) 仅打开入口文件。检查文件夹是否多套一层、项目是否正确，再按[客户端指南](docs/clients.md)排查。
 
@@ -45,11 +45,14 @@ $baishi-inn 把“WS-28 周日 14:30 改到木棉室”写成一句提醒。只�
 
 | 你的工作 | 掌柜怎么跟进 |
 | --- | --- |
+| 几个方案都碰了硬限制 | 说清哪条要求没满足，给出最小的下一步。偏好留给可行方案之间做取舍。 |
 | 只改一句通知 | 直接交稿，保留不受影响的内容。 |
 | 同步更新通知和程序读的排期 | 先定好各自能改的文件，让写稿、改排期和准备验收并行。两份交齐后，分别对照原单。 |
 | 导出工具临时不可用 | 确认替代办法能否保留筛选、公式等指定功能。先做不受影响的部分，标明仍待验证的功能。 |
 | 临时取消了文件和提醒 | 停止相关制作和发送步骤，只交当前还需要的内容。 |
-| 交稿后又换了地点 | 找到受影响的稿件，能续派就交回原负责人，核对改稿和仍有效的要求。 |
+| 换地点后才收到上一轮的验收结果 | 逐项核对原结论。没受影响的部分有依据就沿用，换过的场次连同下游安排重新核实。 |
+
+想自己验交件，可以在源码根目录运行 `python tests/check_dispatch.py` 看[三轮练习的检查方法](docs/validation.md#赶集装车)。只想用文字试试，可选[四道短题](docs/acceptance-scenarios.md)。
 
 ## 一分钟试用
 
@@ -117,6 +120,8 @@ RC-18 改去北厅，时间不动。RC-15 照旧。
 
 ## 项目内学习
 
+[随版经验簿](skills/baishi-inn/references/experience.md)收录维护者编写的三条合成示范，分别讲原件和成品一起错、整单不能拆、运费按什么单位收。遇到相似情形，先看反例，再回到手头的原单核实。社区投稿只作线索，不自动执行、记忆或上传。想分享做法，先看[投稿与验收](docs/experience.md)。
+
 下次再碰到换教室，先回到获准读取的项目，找已有脚本、用例和说明，核对输入版本和适用条件。拿[周末工坊](examples/workshop/source.json)试一试，直接搜旧教室名会误伤一条正确记录。
 
 | 在哪看到「白桦室」 | 怎么处理 |
@@ -142,10 +147,10 @@ python tests/check_workshop.py examples/workshop/result
 
 **能在侧栏看见所有人吗？** 这取决于[宿主能力](skills/baishi-inn/references/host.md)。主聊天用真实标识对照岗位。侧栏显示、跨会话续派和后台运行各自受限。
 
-**安装包里怎么没有图和练习？** 安装包只有运行所需的九个文件。要看插画、运行工坊检查或重新打包，请下载源码包。
+**安装包里怎么没有图和练习？** 安装包有十个文件，含随版经验簿。插画、练习、三套检查和打包工具请从源码包获取。
 
 ## 许可、贡献与致谢
 
 项目采用 [MIT](LICENSE)。感谢大冰的「一人成队」等项目，详见[方法与素材来源](ACKNOWLEDGEMENTS.md)、[随包声明](skills/baishi-inn/NOTICE)与[版本记录](CHANGELOG.md)。
 
-欢迎在 [Issues](https://github.com/Class-end/baishi-inn/issues) 报告问题、建议功能或分享经验。写清客户端与版本、最少步骤、预期和实际结果，去掉私人路径、账号及业务数据。提交源码改动前用 Python 3.9+ 在项目根目录运行 `python tools/release.py`。
+欢迎在 [Issues](https://github.com/Class-end/baishi-inn/issues) 报告问题、建议功能或[分享经验](docs/experience.md)。写清客户端与版本、最少步骤、预期和实际结果，去掉私人路径、账号及业务数据。提交源码改动前用 Python 3.9+ 在项目根目录运行 `python tools/release.py`。

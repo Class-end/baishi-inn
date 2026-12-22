@@ -15,17 +15,19 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.1.1"
+VERSION = "0.3.0"
 OUTPUT = f"dist/v{VERSION}"
 SLUG = "baishi-inn"
 SKILL = f"skills/{SLUG}/"
 RUNTIME = (
     "SKILL.md", "agents/openai.yaml", "LICENSE", "NOTICE",
     "references/team.md", "references/people.md", "references/project.md",
-    "references/acceptance.md", "references/host.md",
+    "references/acceptance.md", "references/host.md", "references/experience.md",
 )
 PORTRAITS = tuple(f"docs/crew/{i:02}.png" for i in range(1, 13))
 PAGES = {"README.md": "zh", "README.en.md": "en"}
+CHECKS = ("tests/check_workshop.py", "tests/check_dispatch.py", "tests/check_experience.py")
+DISPATCH = "examples/dispatch/TASK.md"
 GUIDES = {"README.md": "docs/clients.md", "README.en.md": "docs/clients.en.md"}
 # The GIFs and matching static panels are reviewed together before updating these digests.
 DEMO_SHA256 = {
@@ -46,9 +48,11 @@ SOURCE = (
     ".gitattributes", ".gitignore", "LICENSE", "README.md", "README.en.md",
     ".github/workflows/check.yml", ".github/ISSUE_TEMPLATE/01-problem.yml",
     ".github/ISSUE_TEMPLATE/02-improvement.yml", ".github/ISSUE_TEMPLATE/03-experience.yml",
-    "docs/acceptance-scenarios.md",
+    "docs/acceptance-scenarios.md", "docs/experience.md", "examples/experience/candidate.json",
     "CHANGELOG.md", "ACKNOWLEDGEMENTS.md", "tools/release.py",
-    *GUIDES.values(), "docs/crew.md", "docs/validation.md", "tests/check_workshop.py",
+    *GUIDES.values(), "docs/crew.md", "docs/validation.md", *CHECKS,
+    DISPATCH, "examples/dispatch/expected/r1.json", "examples/dispatch/expected/r2.json",
+    "examples/dispatch/expected/r3.json", "examples/dispatch/expected/pickup.txt",
     "examples/workshop/TASK.md", "examples/workshop/source.json",
     "examples/workshop/draft/notices.txt", "examples/workshop/draft/schedule.json",
     "examples/workshop/expected/notices.txt", "examples/workshop/expected/schedule.json",
@@ -208,6 +212,8 @@ def check_links(files):
         if name in GUIDES:
             require(GUIDES[name] in targets, f"Missing matching client guide in {name}")
             require("docs/acceptance-scenarios.md" in targets, f"Missing exercises in {name}")
+            require(DISPATCH in targets, f"Missing dispatch exercise in {name}")
+            require("docs/experience.md" in targets, f"Missing casebook guide in {name}")
             for artifact in ("skill.zip", "source.zip"):
                 require(f"{SLUG}-{VERSION}-{artifact}" in body, f"Check {artifact} in {name}")
             require("docs/crew.md" in targets, f"Missing crew guide link in {name}")
@@ -244,9 +250,12 @@ def main():
     require(f"## {VERSION}" in files["CHANGELOG.md"].decode().splitlines(), "Missing changelog entry")
     check_gallery(files)
     check_links(files)
-    workshop = subprocess.run([sys.executable, "-B", str(ROOT / "tests/check_workshop.py")])
-    if workshop.returncode:
-        sys.exit("Workshop checks failed. No archives written.")
+    for script in CHECKS:
+        if subprocess.run([sys.executable, "-B", "-X", "utf8", str(ROOT / script)]).returncode:
+            sys.exit(f"{script} failed. No archives written.")
+    # Package only the same revision that was just checked.
+    for name, data in files.items():
+        require((ROOT / name).read_bytes() == data, f"Changed during checks: {name}")
     runtime = {n: files[SKILL + n] for n in RUNTIME}
     print(f"PASS {len(runtime)} skill files, {len(files)} source files")
     if args.build:
