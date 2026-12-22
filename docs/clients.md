@@ -4,13 +4,13 @@
 
 ## 选一处安装
 
-使用安装包时，先解压 `baishi-inn-0.3.0-skill.zip`。把里面的 **`baishi-inn/` 整个文件夹**放到下面对应的父目录。也可从源码的 `skills/` 取出同一个文件夹。保留 `references/` 等随附内容，单独复制 `SKILL.md` 会丢掉协作和验收细则。
+使用安装包时，先解压 [`baishi-inn-0.3.0-skill.zip`](https://github.com/Class-end/baishi-inn/releases/download/v0.3.0/baishi-inn-0.3.0-skill.zip)。把里面的 **`baishi-inn/` 整个文件夹**放到下面对应的父目录。也可从源码的 `skills/` 取出同一个文件夹。保留 `references/` 等随附内容，单独复制 `SKILL.md` 会丢掉协作和验收细则。
 
 路径相对项目根目录，OpenClaw 用当前智能体的工作区。以 TRAE 为例，复制后应能打开 `.trae/skills/baishi-inn/SKILL.md`。同一客户端能读到多处目录时，只放一份，避免旧版遮住新版。
 
 | 客户端与官方说明 | 放入哪个父目录 | 怎样找到或调用 |
 | --- | --- | --- |
-| [Codex CLI](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/` | 输入 `$baishi-inn`，后接任务。 |
+| [Codex CLI](https://developers.openai.com/codex/skills) | `.agents/skills/` | 输入 `$baishi-inn`，后接任务。 |
 | [TRAE 中文版 IDE](https://docs.trae.cn/ide_skills) · [CLI](https://docs.trae.cn/cli_skill) | `.trae/skills/` | 打开对应项目，输入 `/baishi-inn`。CLI 可用 `/skills` 查来源。 |
 | [VS Code 中的 Copilot](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) | `.github/skills/` | 选用 Copilot，在[聊天输入框](https://code.visualstudio.com/docs/agent-customization/agent-skills)键入 `/` 并选择 `baishi-inn`。 |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | 在项目中输入 `/baishi-inn`，后接任务。 |
@@ -20,6 +20,12 @@
 | [OpenClaw](https://docs.openclaw.ai/tools/skills) | `skills/` | 先在终端运行 [`openclaw skills info baishi-inn`](https://docs.openclaw.ai/cli/skills)，在支持命令的会话用 [`/skill baishi-inn`](https://docs.openclaw.ai/tools/slash-commands) 加任务。 |
 
 如果同一项目已经按 Codex 方式安装，Gemini CLI 和 OpenCode 也能读取 `.agents/skills/`。TRAE 中文版 IDE 启用了该目录时可以复用它。先查技能来源，再决定是否另放一份。VS Code 的入口取决于本次会话选用的智能体。
+
+## 更新与回退
+
+1. 先核对客户端正在读取的路径和版本。保留本地修改，把旧文件夹完整备份到所有技能扫描目录之外。
+2. 核对[同版校验清单](validation.md#检查发行物)，把新版完整文件夹放回同一位置，避免新旧文件混放。重新打开项目，确认只识别一个 `baishi-inn`。
+3. 试下面的两条消息。若入口或行为异常，先保留问题样例，移出新版并恢复备份，再查实际加载路径。只想停用时，移出安装目录并检查其他位置有无同名副本。
 
 ## 用两条消息试一试
 

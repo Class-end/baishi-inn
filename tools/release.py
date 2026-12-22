@@ -26,7 +26,8 @@ RUNTIME = (
 )
 PORTRAITS = tuple(f"docs/crew/{i:02}.png" for i in range(1, 13))
 PAGES = {"README.md": "zh", "README.en.md": "en"}
-CHECKS = ("tests/check_workshop.py", "tests/check_dispatch.py", "tests/check_experience.py")
+CHECKS = ("tests/check_workshop.py", "tests/check_dispatch.py", "tests/check_experience.py",
+          "tests/check_quote.py")
 DISPATCH = "examples/dispatch/TASK.md"
 GUIDES = {"README.md": "docs/clients.md", "README.en.md": "docs/clients.en.md"}
 # The GIFs and matching static panels are reviewed together before updating these digests.
@@ -39,9 +40,10 @@ DEMO_SHA256 = {
 GIFS = tuple(name for name in DEMO_SHA256 if name.endswith(".gif"))
 IMAGES = {
     **{name: (2416, 1940) for name in DEMO_SHA256 if name.endswith(".png")},
-    "docs/banner.png": (2400, 700),
+    "docs/banner.png": (1536, 448),
+    "docs/handoff.png": (1600, 756),
     "docs/social-preview.png": (1280, 640),
-    "docs/crew/overview.png": (1600, 900),
+    "docs/crew/overview.png": (1152, 648),
     **dict.fromkeys(PORTRAITS, (1200, 800)),
 }
 SOURCE = (
@@ -50,6 +52,8 @@ SOURCE = (
     ".github/ISSUE_TEMPLATE/02-improvement.yml", ".github/ISSUE_TEMPLATE/03-experience.yml",
     "docs/acceptance-scenarios.md", "docs/experience.md", "examples/experience/candidate.json",
     "CHANGELOG.md", "ACKNOWLEDGEMENTS.md", "tools/release.py",
+    "CONTRIBUTING.md", "ROADMAP.md", "examples/README.md", "examples/README.en.md",
+    "examples/quote/README.md", "examples/quote/quote.py", "examples/quote/replay.py",
     *GUIDES.values(), "docs/crew.md", "docs/validation.md", *CHECKS,
     DISPATCH, "examples/dispatch/expected/r1.json", "examples/dispatch/expected/r2.json",
     "examples/dispatch/expected/r3.json", "examples/dispatch/expected/pickup.txt",
@@ -210,6 +214,11 @@ def check_links(files):
                 require(key.startswith(SKILL), f"Link outside install package: {href}")
             count += 1
         if name in GUIDES:
+            for entry in ("examples/" + name, "examples/quote/README.md", "docs/handoff.png",
+                          "CONTRIBUTING.md", "ROADMAP.md"):
+                require(entry in targets, f"{name} missing {entry}")
+            download = f"https://github.com/Class-end/{SLUG}/releases/download/v{VERSION}/"
+            require(f"]({download}{SLUG}-{VERSION}-skill.zip)" in body, f"Check download in {name}")
             require(GUIDES[name] in targets, f"Missing matching client guide in {name}")
             require("docs/acceptance-scenarios.md" in targets, f"Missing exercises in {name}")
             require(DISPATCH in targets, f"Missing dispatch exercise in {name}")

@@ -4,13 +4,13 @@
 
 ## Install in one location
 
-Extract `baishi-inn-0.3.0-skill.zip`. Copy its **entire `baishi-inn/` directory** into the parent folder listed below. The same directory is available under `skills/` in the source tree. Keep `references/` and the other bundled files. Copying only `SKILL.md` leaves out the handoff and review instructions.
+Extract [`baishi-inn-0.3.0-skill.zip`](https://github.com/Class-end/baishi-inn/releases/download/v0.3.0/baishi-inn-0.3.0-skill.zip). Copy its **entire `baishi-inn/` directory** into the parent folder listed below. The same directory is available under `skills/` in the source tree. Keep `references/` and the other bundled files. Copying only `SKILL.md` leaves out the handoff and review instructions.
 
 Paths start at your project root. For OpenClaw, use the active agent’s workspace. For example, after a TRAE install you should see `.trae/skills/baishi-inn/SKILL.md`. If your client reads multiple locations, use one copy so an older version cannot take precedence.
 
 | Client and official guide | Parent folder | Find or invoke the skill |
 | --- | --- | --- |
-| [Codex CLI](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/` | Type `$baishi-inn` followed by your request. |
+| [Codex CLI](https://developers.openai.com/codex/skills) | `.agents/skills/` | Type `$baishi-inn` followed by your request. |
 | [TRAE China IDE](https://docs.trae.cn/ide_skills) · [CLI](https://docs.trae.cn/cli_skill) | `.trae/skills/` | Open the project and type `/baishi-inn`. In the CLI, use `/skills` to check the source. |
 | [Copilot in VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) | `.github/skills/` | Choose Copilot. Type `/` in [chat](https://code.visualstudio.com/docs/agent-customization/agent-skills) and select `baishi-inn`. |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | Type `/baishi-inn` followed by the task. |
@@ -20,6 +20,12 @@ Paths start at your project root. For OpenClaw, use the active agent’s workspa
 | [OpenClaw](https://docs.openclaw.ai/tools/skills) | `skills/` | Run [`openclaw skills info baishi-inn`](https://docs.openclaw.ai/cli/skills) in the terminal. In a chat with commands enabled, use [`/skill baishi-inn`](https://docs.openclaw.ai/tools/slash-commands) followed by your task. |
 
 If Codex already uses `.agents/skills/` in this project, Gemini CLI and OpenCode can also read that copy. TRAE China IDE can do so when that directory is enabled. Check the source before adding another copy. In VS Code, use the location for the agent selected in your session.
+
+## Update or roll back
+
+1. Check the active path and version. Save local edits and back up the whole folder outside all skill search paths.
+2. [Check the matching release manifest](validation.md#检查发行物), then replace the folder as a unit in the same location. Reopen the project. Confirm there is only one active `baishi-inn`.
+3. Try the two messages below. If the skill fails to load or behaves unexpectedly, save a minimal example, move the new copy aside, restore the backup and check the active path. To disable it, move the installation out of the search path and check for duplicates.
 
 ## Try two messages
 

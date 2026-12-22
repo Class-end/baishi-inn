@@ -29,7 +29,7 @@
 
 ## 插画与素材
 
-人物与工作场景依据[公开名册](skills/baishi-inn/references/people.md)原创设计。[首页横幅](docs/banner.png)和[分享预览图](docs/social-preview.png)画的是客栈派活的场面。木梁下悬着灯笼，柜台前后共六人。大掌柜居中持单，抬手派活。豆堂倌迈步回头听令，老灶头、铁账房、刁食客和陈文书各就各位。题字配以朱印。全员形象见[十二人合照](docs/crew/overview.png)。
+人物与工作场景依据[公开名册](skills/baishi-inn/references/people.md)原创设计。[首页横幅](docs/banner.png)和[分享预览图](docs/social-preview.png)画的是客栈派活的场面。木梁下悬着灯笼，柜台前后共六人。大掌柜居中持单，抬手派活。豆堂倌迈步回头听令，老灶头、铁账房、刁食客和陈文书各就各位。题字配以朱印。全员形象见[十二人合照](docs/crew/overview.png)。[客栈办事图](docs/handoff.png)选用本项目四幅岗位插画重新编排，箭头表示交件与退修顺序。
 
 早期构图参考了台北故宫博物院藏[沈源《清明上河图》](https://digitalarchive.npm.gov.tw/Collection/Detail/5701?dep=P)和[《清院本清明上河图》](https://digitalarchive.npm.gov.tw/Collection/Detail/3782?dep=P)中人物、店铺与街巷的安排。未下载或挪用馆藏图像，也未使用第三方角色图、图库照片或上游头像。
 
@@ -37,4 +37,4 @@
 
 [中文](docs/demo/workshop-zh.png)和[英文](docs/demo/workshop-en.png)六格图及对应动画取材于本项目的[合成工坊案例](examples/workshop/TASK.md)，用原创角色和 Pillow 排版、逐帧合成。对白为情景创作，未录制真实客户端。可另查[本地工坊演练](docs/validation.md#工坊换教室三人交接)。
 
-[图鉴](docs/crew.md)中的示意台词用于说明交接语气。[首页](README.md)的退修与复验原话摘自更名前[读书会演练的实际回报](docs/validation.md#同一任务的第二条消息)，[英文版](README.en.md)标明译文。
+[图鉴](docs/crew.md)中的示意台词用于说明交接语气。[案例页](examples/README.md#读书会)的退修与复验原话摘自更名前[读书会演练的实际回报](docs/validation.md#同一任务的第二条消息)，[英文版](examples/README.en.md#reading-group)标明译文。首页引用[模拟采购表复核](docs/validation.md#一元错价复验)。
