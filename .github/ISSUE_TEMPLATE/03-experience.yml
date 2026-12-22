@@ -1,0 +1,44 @@
+name: 分享经验 / Share a case
+description: 提交可复核的做法，供维护者复现。 / Share a practice for review.
+title: "[经验] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容会公开。请用虚构的代号、金额和路径替换真实信息，检查标题和附件。
+        请勿提交联系方式、密钥、私有链接、未脱敏的截图或原始对话。只需最短的文字示例。
+  - type: textarea
+    id: context
+    attributes:
+      label: 适用条件 / Context
+      placeholder: 客户端、任务目标、关键条件和模拟输入。
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: 做法与结果 / Steps and outcome
+      placeholder: 试过什么？哪一步改变了结果？附能复现的简短步骤。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 怎样核对 / Evidence
+      placeholder: 列出预期和实得结果，区分实测与猜测。未知请写待验证。
+    validations:
+      required: true
+  - type: textarea
+    id: exception
+    attributes:
+      label: 在哪些情况下不再适用 / Limits
+      placeholder: 举一个看似相同却应当得到不同结果的例子。尚未验证也请说明。
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 公开前检查 / Before posting
+      options:
+        - label: 我已检查标题、正文和附件，确认内容可公开。 / I checked that all details are safe to share.
+          required: true

@@ -4,7 +4,7 @@
 
 ## Install in one location
 
-Extract `baishi-inn-0.1.0-skill.zip`. Copy its **entire `baishi-inn/` directory** into the parent folder listed below. The same directory is available under `skills/` in the source tree. Keep `references/` and the other bundled files. Copying only `SKILL.md` leaves out the handoff and review instructions.
+Extract `baishi-inn-0.1.1-skill.zip`. Copy its **entire `baishi-inn/` directory** into the parent folder listed below. The same directory is available under `skills/` in the source tree. Keep `references/` and the other bundled files. Copying only `SKILL.md` leaves out the handoff and review instructions.
 
 Paths start at your project root. For OpenClaw, use the active agent’s workspace. For example, after a TRAE install you should see `.trae/skills/baishi-inn/SKILL.md`. If your client reads multiple locations, use one copy so an older version cannot take precedence.
 
@@ -40,7 +40,9 @@ A7 should stay unchanged. Only B8’s gate should change. For an independent che
 
 ## What was tested
 
-- **Package** — We tried all eight layouts in isolated Windows folders with spaces and Chinese characters. Each contained the same nine files. We resolved the relative links from the entry point and the reference files.
+We checked all eight folder layouts for 0.1.1 and used Codex CLI to test discovery, removal and explicit loading in isolation. The client results below are from 0.1.0. See [version details in Chinese](validation.md#本轮本地核验).
+
+- **0.1.0 package** — We tried all eight layouts in isolated Windows folders with spaces and Chinese characters. Each contained the same nine files. We resolved the relative links from the entry point and the reference files.
 - **Codex** — [Local checks](validation.md) covered CLI discovery and explicit loading. A separate three-worker exercise used the skill by path. Desktop selection and automatic selection by an online model remain untested.
 - **OpenClaw** — On Windows with version 2026.3.8, the skill was absent before installation. One eligible workspace entry appeared after installation and pointed to the correct file. Moving it out removed the entry. We did not run a gateway, send a message or test model invocation or delegation.
 - **Other clients** — We checked the linked instructions and folder layouts. In-client discovery, conversations and delegation are untested. Availability depends on client version, permissions and organization settings.

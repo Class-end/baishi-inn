@@ -4,7 +4,7 @@
 
 **一套中文 Agent Skill，让你看见谁接了活、哪一处被退回、改完谁验过。** 小事由大掌柜直接办。
 
-[English](README.en.md) · [快速安装](#安装) · [多客户端指南](docs/clients.md) · [一分钟试用](#一分钟试用) · [十二人图鉴](#十二人图鉴) · [项目内学习](#项目内学习) · [常见问题](#已知限制与常见问题) · [实测与复跑](docs/validation.md)
+[English](README.en.md) · [快速安装](#安装) · [多客户端指南](docs/clients.md) · [一分钟试用](#一分钟试用) · [四道练习](docs/acceptance-scenarios.md) · [十二人图鉴](#十二人图鉴) · [项目内学习](#项目内学习) · [常见问题](#已知限制与常见问题) · [实测与复跑](docs/validation.md)
 
 ## 协作演示
 
@@ -12,7 +12,7 @@
 
 [![工坊换教室六幕图示。刁食客发现签到排期仍写白桦室，退回老灶头修正，复验两份稿件后大掌柜交稿。点击看静态六格。](docs/demo/workshop-zh.gif)](docs/demo/workshop-zh.png)
 
-[查看静态六格大图](docs/demo/workshop-zh.png) · [对照报名记录](examples/workshop/source.json) · [查看本地演练结果](docs/validation.md#工坊换教室三人交接)
+[查看静态六格大图](docs/demo/workshop-zh.png) · [对照报名记录](examples/workshop/source.json) · [查看 0.1.0 交接记录](docs/validation.md#工坊换教室三人交接)
 
 这段 25 秒的动画用合成对白演示分工，未录制客户端或逐字转录回报。原负责人只改现行排期，旧教室留在变更说明里。刁食客复验通过，掌柜交回两份候发稿，均未发送。
 
@@ -20,9 +20,9 @@
 
 **首次使用推荐项目安装。** Codex 是主测客户端。[八类客户端指南](docs/clients.md)列出 TRAE、VS Code Copilot、Claude Code 等的安装目录和试用步骤。安装技能无需 Python。
 
-本地已测 Codex 显式加载与 OpenClaw 技能识别。其余六类已核对目录和文件引用，尚未在客户端中调用。
+**0.1.1 的变化**　如果有人把报名表和两份结果一起改错，工坊检查器现在会指出哪份原件变了。另有[四道文字练习](docs/acceptance-scenarios.md)，可以试试临时撤回需求、工具缺失或记录冲突。
 
-1. [下载 v0.1.0 测试版安装包](https://github.com/Class-end/baishi-inn/releases/download/v0.1.0/baishi-inn-0.1.0-skill.zip)，也可在[发布页的 Assets](https://github.com/Class-end/baishi-inn/releases/tag/v0.1.0) 里选 **`baishi-inn-0.1.0-skill.zip`**。解压后保留整个 `baishi-inn/`，含 `agents/` 和 `references/`。
+1. 从源码取出整个 `skills/baishi-inn/`，或在[发布页](https://github.com/Class-end/baishi-inn/releases)选用对应版本的安装包。0.1.1 的安装包名为 **`baishi-inn-0.1.1-skill.zip`**。若页面还没有该版本，请使用本版源码或本地候选包。解压后保留整个 `baishi-inn/`，含 `agents/` 和 `references/`。
 2. 在 Codex 项目根目录把该文件夹放进 `.agents/skills/`，确认能看到 `.agents/skills/baishi-inn/SKILL.md`。**同一客户端只选一处安装**。已有同名技能时先核对来源并保留本地改动。
 3. 打开项目，试发下面这句话。
 
@@ -35,7 +35,7 @@ $baishi-inn 把“WS-28 周日 14:30 改到木棉室”写成一句提醒。只�
 <details>
 <summary>下载了源码，或者找不到技能？</summary>
 
-- `baishi-inn-0.1.0-source.zip` 内含图鉴、练习和打包工具。打开解压后的顶层目录，复制 `skills/baishi-inn/` 即可。上面两份命名 ZIP 可用同版 `SHA256SUMS.txt` [核对](docs/validation.md#检查发行物)。
+- `baishi-inn-0.1.1-source.zip` 内含图鉴、练习和打包工具。打开解压后的顶层目录，复制 `skills/baishi-inn/` 即可。上面两份命名 ZIP 可用同版 `SHA256SUMS.txt` [核对](docs/validation.md#检查发行物)。
 - GitHub 自动生成的 [Source code (zip / tar.gz)](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives) 和 **Code → Download ZIP** 是仓库快照，未列入这份校验清单。取其中的 `skills/baishi-inn/` 即可，已安装的无需再复制。
 - [预览 SKILL.md](skills/baishi-inn/SKILL.md) 仅打开入口文件。检查文件夹是否多套一层、项目是否正确，再按[客户端指南](docs/clients.md)排查。
 
@@ -47,6 +47,8 @@ $baishi-inn 把“WS-28 周日 14:30 改到木棉室”写成一句提醒。只�
 | --- | --- |
 | 只改一句通知 | 直接交稿，保留不受影响的内容。 |
 | 同步更新通知和程序读的排期 | 先定好各自能改的文件，让写稿、改排期和准备验收并行。两份交齐后，分别对照原单。 |
+| 导出工具临时不可用 | 确认替代办法能否保留筛选、公式等指定功能。先做不受影响的部分，标明仍待验证的功能。 |
+| 临时取消了文件和提醒 | 停止相关制作和发送步骤，只交当前还需要的内容。 |
 | 交稿后又换了地点 | 找到受影响的稿件，能续派就交回原负责人，核对改稿和仍有效的要求。 |
 
 ## 一分钟试用
@@ -124,7 +126,9 @@ RC-18 改去北厅，时间不动。RC-15 照旧。
 
 只有经得起旧错和相似反例、会改变下次判断的经验，才值得写回原测试或说明。遇到反例就缩小适用范围。跨项目复用、写入个人长期记忆、修改技能或对外分享都需另核授权。详见[项目接续](skills/baishi-inn/references/project.md#项目内学习)。
 
-用 Python 3.9+ 在源码根目录运行 `python tests/check_workshop.py` 可看对错样例。把[工坊任务](examples/workshop/TASK.md)交给 Codex 后，再检查它实际交回的两个文件。
+有人反馈“还是错的”，先查这次使用的版本和结果。能复现的旧错用原例复验，没核实的线索留待核查，新条件只改变适用范围。
+
+用 Python 3.9+ 在源码根目录运行 `python tests/check_workshop.py` 可看对错样例。把[工坊任务](examples/workshop/TASK.md)交给 Codex 后，再检查它实际交回的两个文件。请保留报名表和两份原稿，详见[九项自测与原件核对](docs/validation.md#手工复跑)。
 
 ```sh
 python tests/check_workshop.py examples/workshop/result
@@ -144,4 +148,4 @@ python tests/check_workshop.py examples/workshop/result
 
 项目采用 [MIT](LICENSE)。感谢大冰的「一人成队」等项目，详见[方法与素材来源](ACKNOWLEDGEMENTS.md)、[随包声明](skills/baishi-inn/NOTICE)与[版本记录](CHANGELOG.md)。
 
-欢迎贡献复现案例。写清客户端与版本、最少步骤、预期和实际结果，去掉私人路径、账号及业务数据。提交源码改动前用 Python 3.9+ 在项目根目录运行 `python tools/release.py`。
+欢迎在 [Issues](https://github.com/Class-end/baishi-inn/issues) 报告问题、建议功能或分享经验。写清客户端与版本、最少步骤、预期和实际结果，去掉私人路径、账号及业务数据。提交源码改动前用 Python 3.9+ 在项目根目录运行 `python tools/release.py`。

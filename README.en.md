@@ -4,7 +4,7 @@
 
 **A Chinese-language Agent Skill that shows who took each assignment, what came back for revision and who checked the fix.** The innkeeper handles small tasks directly.
 
-[简体中文](README.md) · [Install](#install) · [Client guide](docs/clients.en.md) · [Try it](#try-the-handoff) · [Meet the twelve](#meet-the-twelve) · [Project reuse](#what-the-project-can-reuse) · [FAQ](#limits-and-faq) · [Validation](docs/validation.md)
+[简体中文](README.md) · [Install](#install) · [Client guide](docs/clients.en.md) · [Try it](#try-the-handoff) · [Four exercises (Chinese)](docs/acceptance-scenarios.md) · [Meet the twelve](#meet-the-twelve) · [Project reuse](#what-the-project-can-reuse) · [FAQ](#limits-and-faq) · [Validation](docs/validation.md)
 
 ## A room change in six scenes
 
@@ -12,7 +12,7 @@
 
 [![Six illustrated scenes. The reviewer catches the old room in the check-in schedule and sends it back to the cook. After a recheck the innkeeper hands over both drafts. Open the six panels.](docs/demo/workshop-en.gif)](docs/demo/workshop-en.png)
 
-[Open the static six-panel version](docs/demo/workshop-en.png) · [Registration record](examples/workshop/source.json) · [Local test results in Chinese](docs/validation.md#工坊换教室三人交接)
+[Open the static six-panel version](docs/demo/workshop-en.png) · [Registration record](examples/workshop/source.json) · [0.1.0 handoff notes in Chinese](docs/validation.md#工坊换教室三人交接)
 
 The 25-second animation uses fictional dialogue. It contains no screen recording or verbatim transcript. The original author corrects the current room and preserves the change log. The reviewer checks both drafts again before handoff. Nothing is sent.
 
@@ -20,9 +20,9 @@ The 25-second animation uses fictional dialogue. It contains no screen recording
 
 **Start with a single project.** Codex is the primary test client. The [guide to eight clients](docs/clients.en.md) includes installation paths and first steps for TRAE, VS Code Copilot, Claude Code and others. The skill needs no Python installation.
 
-Local tests covered explicit loading in Codex and skill discovery in OpenClaw. For the other six clients, tests covered file layout and references only.
+**New in 0.1.1**　If the registration record and both results share the same mistake, the workshop checker now identifies the altered original. Try [four short exercises in Chinese](docs/acceptance-scenarios.md) on changing requirements, unavailable tools and conflicting records.
 
-1. [Download the v0.1.0 pre-release skill ZIP](https://github.com/Class-end/baishi-inn/releases/download/v0.1.0/baishi-inn-0.1.0-skill.zip) or select **`baishi-inn-0.1.0-skill.zip`** under Assets on the [release page](https://github.com/Class-end/baishi-inn/releases/tag/v0.1.0). Extract the entire `baishi-inn/` folder, including `agents/` and `references/`.
+1. Copy the full `skills/baishi-inn/` directory from this source tree or look for **`baishi-inn-0.1.1-skill.zip`** on the [Releases page](https://github.com/Class-end/baishi-inn/releases). If that version is not listed, use this source tree or the local candidate ZIP. Keep the entire `baishi-inn/` folder, including `agents/` and `references/`.
 2. For Codex, copy that folder into `.agents/skills/` at the project root. Look for `.agents/skills/baishi-inn/SKILL.md`. **Choose one location per client.** If a copy already exists, check its source and preserve local edits.
 3. Open the project and try this request.
 
@@ -35,7 +35,7 @@ Expect one line with the ID, day, time and new room. A single worker can handle 
 <details>
 <summary>Got the source instead, or can't find the skill?</summary>
 
-- `baishi-inn-0.1.0-source.zip` includes the gallery, exercise and build tools. Open its top folder and take `skills/baishi-inn/`. [Verify](docs/validation.md#检查发行物) both named ZIPs against the matching `SHA256SUMS.txt`.
+- `baishi-inn-0.1.1-source.zip` includes the gallery, exercise and build tools. Open its top folder and take `skills/baishi-inn/`. [Verify](docs/validation.md#检查发行物) both named ZIPs against the matching `SHA256SUMS.txt`.
 - GitHub's automatic [Source code (zip / tar.gz)](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives) and **Code → Download ZIP** are repository snapshots outside that checksum list. Use the same `skills/baishi-inn/` subfolder. Skip this if you have already installed the skill.
 - The [SKILL.md preview](skills/baishi-inn/SKILL.md) opens only the entry file. Check for an extra folder level, confirm the open project and follow the [client guide](docs/clients.en.md).
 
@@ -47,6 +47,8 @@ Expect one line with the ID, day, time and new room. A single worker can handle 
 | --- | --- |
 | Edit a single reminder | Return the revised text directly and leave unrelated details alone. |
 | Update a notice and a machine-readable schedule | Assign different files to the authors while the reviewer prepares checks. Validate each file against the same source. |
+| Lose access to the export tool | Check whether an alternative preserves filters, formulas and other requirements. Continue unaffected work and flag anything still unverified. |
+| Cancel the file and the reminder | Stop those steps and return only what the user still wants. |
 | Change rooms after the first draft | Identify affected drafts, resume with the author if available and check the revision against all requirements still in force. |
 
 ## Try the handoff
@@ -128,7 +130,9 @@ Look for tests, scripts and notes in the authorized project. Check the input ver
 
 Check a proposed rule against the original error and a similar valid case. Narrow it if it fails. Record useful findings beside the existing test or instructions. Cross-project reuse, personal memory, skill edits and external sharing each require a separate authorization check. See the [project rules](skills/baishi-inn/references/project.md#项目内学习).
 
-Run `python tests/check_workshop.py` from the source root with Python 3.9+ to try the fixtures. After Codex completes the [workshop request](examples/workshop/TASK.md), check the two files it produced.
+When someone reports a problem, check the version and the actual result. Retest a reproducible defect with the original case. Keep unconfirmed reports open and apply changed requirements only where they take effect.
+
+Run `python tests/check_workshop.py` from the source root with Python 3.9+ to try the fixtures. After Codex completes the [workshop request](examples/workshop/TASK.md), check the two files it produced. Keep the registration record and both drafts intact. See [the nine checks and their scope (Chinese)](docs/validation.md#手工复跑).
 
 ```sh
 python tests/check_workshop.py examples/workshop/result
@@ -148,4 +152,4 @@ python tests/check_workshop.py examples/workshop/result
 
 Licensed under [MIT](LICENSE). Thanks to Dabing's Solo to Team and the projects listed in [Methods and artwork](ACKNOWLEDGEMENTS.md). See [Notices](skills/baishi-inn/NOTICE) and the [Changelog](CHANGELOG.md).
 
-Contributions are welcome. Include the client and version, minimal steps, expected result and actual result. Remove private paths, accounts and customer data. Before submitting changes, run `python tools/release.py` with Python 3.9+ at the repository root.
+Use [Issues](https://github.com/Class-end/baishi-inn/issues) to report a bug, suggest a feature or share a case. Include the client and version, minimal steps, expected result and actual result. Remove private paths, accounts and customer data. Before submitting changes, run `python tools/release.py` with Python 3.9+ at the repository root.

@@ -1,0 +1,44 @@
+name: 报告问题 / Bug report
+description: 提供最小复现和预期结果。 / Share a minimal reproduction.
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容会公开。请用虚构的代号、金额和路径替换真实信息，检查标题和附件。
+        请勿提交联系方式、密钥、私有链接、未脱敏的截图或原始对话。只需最短的文字示例。
+  - type: input
+    id: environment
+    attributes:
+      label: 技能版本和客户端 / Version and client
+      placeholder: 例如 v0.1.0，Codex CLI，显式调用，未确认的项填未知
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 怎样复现 / Steps
+      placeholder: 例如请只改通知中的地点。附最简模拟输入和步骤，可说明是否能稳定复现。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 应该得到什么 / Expected
+      placeholder: 时间、报名号保持不变。
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: 实际发生了什么 / Observed
+      placeholder: 标出具体字段和错误结果。说明哪些步骤亲自验过，哪些尚不清楚。
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 公开前检查 / Before posting
+      options:
+        - label: 我已检查标题、正文和附件，确认内容可公开。 / I checked that all details are safe to share.
+          required: true

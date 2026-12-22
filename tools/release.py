@@ -15,7 +15,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 OUTPUT = f"dist/v{VERSION}"
 SLUG = "baishi-inn"
 SKILL = f"skills/{SLUG}/"
@@ -44,6 +44,9 @@ IMAGES = {
 }
 SOURCE = (
     ".gitattributes", ".gitignore", "LICENSE", "README.md", "README.en.md",
+    ".github/workflows/check.yml", ".github/ISSUE_TEMPLATE/01-problem.yml",
+    ".github/ISSUE_TEMPLATE/02-improvement.yml", ".github/ISSUE_TEMPLATE/03-experience.yml",
+    "docs/acceptance-scenarios.md",
     "CHANGELOG.md", "ACKNOWLEDGEMENTS.md", "tools/release.py",
     *GUIDES.values(), "docs/crew.md", "docs/validation.md", "tests/check_workshop.py",
     "examples/workshop/TASK.md", "examples/workshop/source.json",
@@ -204,6 +207,7 @@ def check_links(files):
             count += 1
         if name in GUIDES:
             require(GUIDES[name] in targets, f"Missing matching client guide in {name}")
+            require("docs/acceptance-scenarios.md" in targets, f"Missing exercises in {name}")
             for artifact in ("skill.zip", "source.zip"):
                 require(f"{SLUG}-{VERSION}-{artifact}" in body, f"Check {artifact} in {name}")
             require("docs/crew.md" in targets, f"Missing crew guide link in {name}")
@@ -233,9 +237,16 @@ def main():
     args = parser.parse_args()
     files = read_tree()
     require(files["LICENSE"] == files[SKILL + "LICENSE"], "Check MIT license")
+    require(files[SKILL + "NOTICE"].splitlines()[0].endswith(f"Baishi Inn {VERSION}".encode()),
+            "Check NOTICE version")
+    for guide in GUIDES.values():
+        require(f"{SLUG}-{VERSION}-skill.zip".encode() in files[guide], f"Check version in {guide}")
+    require(f"## {VERSION}" in files["CHANGELOG.md"].decode().splitlines(), "Missing changelog entry")
     check_gallery(files)
     check_links(files)
-    subprocess.run([sys.executable, "-B", str(ROOT / "tests/check_workshop.py")], check=True)
+    workshop = subprocess.run([sys.executable, "-B", str(ROOT / "tests/check_workshop.py")])
+    if workshop.returncode:
+        sys.exit("Workshop checks failed. No archives written.")
     runtime = {n: files[SKILL + n] for n in RUNTIME}
     print(f"PASS {len(runtime)} skill files, {len(files)} source files")
     if args.build:

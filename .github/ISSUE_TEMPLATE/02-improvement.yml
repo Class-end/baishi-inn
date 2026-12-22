@@ -1,0 +1,37 @@
+name: 功能建议 / Feature request
+description: 从用户想完成的事说起。 / Describe the job and what would help.
+title: "[建议] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容会公开。请用虚构的代号、金额和路径替换真实信息，检查标题和附件。
+        请勿提交联系方式、密钥、私有链接、未脱敏的截图或原始对话。只需最短的文字示例。
+  - type: textarea
+    id: goal
+    attributes:
+      label: 希望完成什么 / Goal
+      placeholder: 谁要用结果？现在卡在哪一步？
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 怎样算改好了 / Acceptance
+      placeholder: 举一个具体的输入和应得到的结果。
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: 哪些情况应保持原样 / Exceptions
+      placeholder: 例如只要一句译文时，保持只交一句。
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 公开前检查 / Before posting
+      options:
+        - label: 我已检查标题、正文和附件，确认内容可公开。 / I checked that all details are safe to share.
+          required: true
