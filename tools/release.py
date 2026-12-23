@@ -15,8 +15,8 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.3.0"
-OUTPUT = f"dist/v{VERSION}"
+VERSION = "0.3.1"
+STABLE = "0.3.1"  # Version linked from the installation guides.
 SLUG = "baishi-inn"
 SKILL = f"skills/{SLUG}/"
 RUNTIME = (
@@ -217,16 +217,27 @@ def check_links(files):
             for entry in ("examples/" + name, "examples/quote/README.md", "docs/handoff.png",
                           "CONTRIBUTING.md", "ROADMAP.md"):
                 require(entry in targets, f"{name} missing {entry}")
-            download = f"https://github.com/Class-end/{SLUG}/releases/download/v{VERSION}/"
-            require(f"]({download}{SLUG}-{VERSION}-skill.zip)" in body, f"Check download in {name}")
+            download = f"https://github.com/Class-end/{SLUG}/releases/download/v{STABLE}/"
+            require(f"]({download}{SLUG}-{STABLE}-skill.zip)" in body, f"Check download in {name}")
             require(GUIDES[name] in targets, f"Missing matching client guide in {name}")
             require("docs/acceptance-scenarios.md" in targets, f"Missing exercises in {name}")
             require(DISPATCH in targets, f"Missing dispatch exercise in {name}")
             require("docs/experience.md" in targets, f"Missing casebook guide in {name}")
             for artifact in ("skill.zip", "source.zip"):
-                require(f"{SLUG}-{VERSION}-{artifact}" in body, f"Check {artifact} in {name}")
+                require(f"{SLUG}-{STABLE}-{artifact}" in body, f"Check {artifact} in {name}")
             require("docs/crew.md" in targets, f"Missing crew guide link in {name}")
     print(f"PASS {count} local references")
+
+
+def build_version(files):
+    """Label each development tree without requiring Git or a clock."""
+    if VERSION == STABLE:
+        return VERSION
+    require(VERSION.endswith("-dev"), "Unreleased version must end in -dev")
+    digest = sha256()
+    for path in sorted(files):
+        digest.update(path.encode("utf-8") + b"\0" + sha256(files[path]).digest())
+    return f"{VERSION}.{digest.hexdigest()[:12]}"
 
 
 def archive(entries, folder):
@@ -248,14 +259,14 @@ def archive(entries, folder):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--build", action="store_true", help=f"Create archives in {OUTPUT}/")
+    parser.add_argument("--build", action="store_true", help="Build archives in dist/v<build>/")
     args = parser.parse_args()
     files = read_tree()
     require(files["LICENSE"] == files[SKILL + "LICENSE"], "Check MIT license")
     require(files[SKILL + "NOTICE"].splitlines()[0].endswith(f"Baishi Inn {VERSION}".encode()),
             "Check NOTICE version")
     for guide in GUIDES.values():
-        require(f"{SLUG}-{VERSION}-skill.zip".encode() in files[guide], f"Check version in {guide}")
+        require(f"{SLUG}-{STABLE}-skill.zip".encode() in files[guide], f"Check version in {guide}")
     require(f"## {VERSION}" in files["CHANGELOG.md"].decode().splitlines(), "Missing changelog entry")
     check_gallery(files)
     check_links(files)
@@ -268,10 +279,11 @@ def main():
     runtime = {n: files[SKILL + n] for n in RUNTIME}
     print(f"PASS {len(runtime)} skill files, {len(files)} source files")
     if args.build:
-        dest = ROOT / OUTPUT
+        version = build_version(files)
+        dest = ROOT / "dist" / f"v{version}"
         require(dest.resolve() == dest, "Check output folder")
         dest.mkdir(parents=True, exist_ok=True)
-        base = f"{SLUG}-{VERSION}"
+        base = f"{SLUG}-{version}"
         outputs = {
             base + "-skill.zip": archive(runtime, SLUG),
             base + "-source.zip": archive(files, base),
@@ -289,7 +301,7 @@ def main():
             if not path.exists():
                 with path.open("xb") as f:
                     f.write(data)
-        print(f"PASS archives in {OUTPUT}/")
+        print(f"PASS archives in {dest.relative_to(ROOT).as_posix()}/")
         print(manifest, end="")
 
 

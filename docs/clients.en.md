@@ -4,7 +4,9 @@
 
 ## Install in one location
 
-Extract [`baishi-inn-0.3.0-skill.zip`](https://github.com/Class-end/baishi-inn/releases/download/v0.3.0/baishi-inn-0.3.0-skill.zip). Copy its **entire `baishi-inn/` directory** into the parent folder listed below. The same directory is available under `skills/` in the source tree. Keep `references/` and the other bundled files. Copying only `SKILL.md` leaves out the handoff and review instructions.
+Download **v0.3.1** below and check the first line of `NOTICE`. Before upgrading, move the old copy outside the skill search paths so you can restore it later. [Check client evidence](#what-was-tested) before relying on an independent reviewer.
+
+Extract [`baishi-inn-0.3.1-skill.zip`](https://github.com/Class-end/baishi-inn/releases/download/v0.3.1/baishi-inn-0.3.1-skill.zip). Copy its **entire `baishi-inn/` directory** into the parent folder listed below. You can also take the folder from `skills/` in the matching version of the source tree. Keep `references/` and the other bundled files. Copying only `SKILL.md` leaves out the handoff and review instructions.
 
 Paths start at your project root. For OpenClaw, use the active agent’s workspace. For example, after a TRAE install you should see `.trae/skills/baishi-inn/SKILL.md`. If your client reads multiple locations, use one copy so an older version cannot take precedence.
 
@@ -46,7 +48,17 @@ A7 should stay unchanged. Only B8’s gate should change. For an independent che
 
 ## What was tested
 
-See [0.3.0 checks (Chinese)](validation.md#本轮本地核验) for the current scope. The [0.1.1 explicit loading test](validation.md#上版核验) used a fixed local response. The client results below are from 0.1.0.
+These are project observations. Availability varies by client, version and permissions.
+
+| Client | Skill discovery | Independent review | Same worker on follow-up |
+| --- | --- | --- | --- |
+| Codex | CLI 0.180.0-alpha.5 discovered v0.3.1 in an isolated project | [Earlier workshop handoff](validation.md#工坊换教室三人交接) | [Reading group follow-up](validation.md#同一任务的第二条消息) |
+| OpenClaw | v0.1.0 temporary workspace | Untested | Untested |
+| TRAE, VS Code Copilot, Claude Code, Qoder, Gemini CLI, OpenCode | Directory layout only | Untested | Untested |
+
+These observations span different versions. The [development exercise](validation.md#review-evidence) used manual handoffs. Discovery alone does not demonstrate delegation. Workspace isolation and reuse across chats remain untested. In the [two-message exercise](#try-two-messages), verify actual worker activity. If only one worker is available, identify self-checks and any pending review.
+
+See [0.3.0 checks (Chinese)](validation.md#本轮本地核验) for the earlier scope. The [0.1.1 explicit loading test](validation.md#上版核验) used a fixed local response. The client results below are from 0.1.0.
 
 - **0.1.0 package** — We tried all eight layouts in isolated Windows folders with spaces and Chinese characters. Each contained the same nine files. We resolved the relative links from the entry point and the reference files.
 - **Codex** — [Local checks](validation.md) covered CLI discovery and explicit loading. A separate three-worker exercise used the skill by path. Desktop selection and automatic selection by an online model remain untested.

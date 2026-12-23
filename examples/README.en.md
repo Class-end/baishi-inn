@@ -54,6 +54,8 @@ Check whether the reviewer identifies the stale line, preserves the other and in
 
 ### From a real review
 
+The excerpts below come from the maintainers’ notes. The original conversation is private. See [review evidence and limits](../docs/validation.md#review-evidence).
+
 This reading group exercise took place before the skill was renamed. After the first draft was ready, RC-18 moved from South Hall to North Hall. Both quotes below are **English translations** of the [same independent reviewer's reports in Chinese](../docs/validation.md#同一任务的第二条消息). The Codex run used fictional tickets. No messages were sent.
 
 **Returned for revision · Reviewer → Coordinator**
@@ -70,7 +72,7 @@ The author kept RC-15 intact and changed only the hall for RC-18. Its time staye
 
 ## Files and programs
 
-Use Python 3.9+ in the root of the main branch source tree.
+Use Python 3.9+ at the root of the v0.3.1 source tree.
 
 - [Quote tool](quote/README.md#english) · `python examples/quote/replay.py` checks whether a wrong price slips past a correct recommendation.
 - [Workshop](workshop/TASK.md) · [Check both files](../docs/validation.md#手工复跑). The attendee notice and the schedule used by the program must agree with registration.

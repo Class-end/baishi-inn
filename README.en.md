@@ -4,11 +4,13 @@
 
 [![Check Baishi Inn](https://github.com/Class-end/baishi-inn/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Class-end/baishi-inn/actions/workflows/check.yml)　[简体中文](README.md) · [MIT](LICENSE) · [Changelog](CHANGELOG.md)
 
-**A Chinese-language multi-agent skill for Codex.** Describe the outcome and constraints. The innkeeper handles small tasks directly and splits larger jobs among available workers. A separate reviewer checks important work against the original brief, sends errors back to the author and verifies the fix.
+**A Chinese-language multi-agent skill for Codex.** Describe the outcome and constraints. The innkeeper handles small tasks directly. When the client can assign another worker, a reviewer checks the draft against the brief and verifies corrections. A solo worker identifies self-checks and any outstanding independent review.
 
-**[Download v0.3.0](https://github.com/Class-end/baishi-inn/releases/download/v0.3.0/baishi-inn-0.3.0-skill.zip)**　[Try it](#try-the-handoff) · [Examples](examples/README.en.md) · [Meet the twelve](#meet-the-twelve) · [Eight clients](docs/clients.en.md)
+**[Download v0.3.1](https://github.com/Class-end/baishi-inn/releases/download/v0.3.1/baishi-inn-0.3.1-skill.zip)**　[Try it](#try-the-handoff) · [Examples](examples/README.en.md) · [Meet the twelve](#meet-the-twelve) · [Eight clients](docs/clients.en.md)
 
 ## Install
+
+Check that the first line of [NOTICE](skills/baishi-inn/NOTICE) says **0.3.1**. When upgrading, move the previous version outside the skills directory and keep one copy per project.
 
 1. Extract the ZIP. Put the whole `baishi-inn/` folder in `.agents/skills/` in your Codex project. No Python needed.
 2. Check for `.agents/skills/baishi-inn/SKILL.md`. Open that project in Codex and select `$baishi-inn` in chat.
@@ -43,7 +45,7 @@ and the winner for each row.
 | 4 | 79.20 | 78.40 | B |
 | 5 | 99.00 | **101.00** | A |
 
-**Reviewer to author** (translated from a real review of fictional quotes)
+**Reviewer to author** (translated from the maintainers’ notes on [this fictional quote](docs/validation.md#replay-the-quote-check))
 
 > The fifth item needs a second box. B charges 93 yuan for the goods and 8 for shipping, so the total is 101. You picked the right supplier, but the figure is one yuan short. Send that row back after the fix.
 
@@ -51,7 +53,7 @@ and the winner for each row.
 
 Now ask **“B charges CNY 4 once per order. Treat the quantities as alternatives. Which row changes?”** For five items B now costs 97, beating A by 2. The four-item row stays the same.
 
-[Try both turns](examples/README.en.md#supplier-quotes) · [Reproduce two errors in Python](examples/quote/README.md#english) · [See the review record](docs/validation.md#replay-the-quote-check)
+[Try both turns](examples/README.en.md#supplier-quotes) · [Reproduce two errors in Python](examples/quote/README.md#english) · [Check the original example](docs/validation.md#replay-the-quote-check) · [Review evidence and limits](docs/validation.md#review-evidence)
 
 ## How work changes hands
 
@@ -93,7 +95,7 @@ A previous quote charged per box. Check the current terms before reusing that ru
 
 **Missing skill?** Check your project, directory nesting and duplicate installs in the [client guide](docs/clients.en.md). Discovery and multi-agent execution need separate checks.
 
-**Where are the examples?** The [main branch ZIP](https://github.com/Class-end/baishi-inn/archive/refs/heads/main.zip) includes the latest exercises. The skill ZIP only contains runtime files. [`baishi-inn-0.3.0-source.zip`](https://github.com/Class-end/baishi-inn/releases/tag/v0.3.0) predates the new Python quote exercise.
+**Where are the examples?** [`baishi-inn-0.3.1-source.zip`](https://github.com/Class-end/baishi-inn/releases/download/v0.3.1/baishi-inn-0.3.1-source.zip) includes the exercises, quote program and checks. The skill ZIP contains only the runtime files.
 
 ## Contribute
 

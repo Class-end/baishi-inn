@@ -8,7 +8,7 @@
 
 ## 先跑五个
 
-从[主分支 ZIP](https://github.com/Class-end/baishi-inn/archive/refs/heads/main.zip)解压，在能看见 `tests/` 的目录运行。使用 Python 3.9+ 标准库。v0.3.0 发布时还没有这个程序。
+从[v0.3.1 源码包](https://github.com/Class-end/baishi-inn/releases/download/v0.3.1/baishi-inn-0.3.1-source.zip)解压，在能看见 `tests/` 的目录运行。使用 Python 3.9+ 标准库。v0.3.0 发布时还没有这个程序。
 
 ```sh
 python examples/quote/quote.py 5
@@ -58,7 +58,7 @@ pick，取 A、B 或 tie。保留原单，列出复验依据。
 
 [Examples](../README.en.md) · [Try the chat version](../../README.en.md#try-the-handoff)
 
-Use Python 3.9+ in the root of [the main branch](https://github.com/Class-end/baishi-inn/archive/refs/heads/main.zip). The released v0.3.0 archives predate this exercise. A costs CNY 19.80 each delivered. B costs CNY 18.60 each plus 4 for every started box of four, or 4 once per order in the alternative scenario.
+Use Python 3.9+ in the root of [the v0.3.1 source ZIP](https://github.com/Class-end/baishi-inn/releases/download/v0.3.1/baishi-inn-0.3.1-source.zip). The released v0.3.0 archives predate this exercise. A costs CNY 19.80 each delivered. B costs CNY 18.60 each plus 4 for every started box of four, or 4 once per order in the alternative scenario.
 
 ```sh
 python examples/quote/quote.py 5

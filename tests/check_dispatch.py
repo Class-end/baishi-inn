@@ -56,8 +56,17 @@ def check(directory):
                     problems[name] = "核对两行的班次、单号和合计箱数，按末轮条件重算"
                 continue
             data = json.loads(text, object_pairs_hook=unique)
-        except (OSError, ValueError, RecursionError):
-            problems[name] = "检查文件、UTF-8 编码、JSON 语法与重复字段"
+        except FileNotFoundError:
+            problems[name] = "缺少交件，请核对目录和文件名"
+            continue
+        except OSError:
+            problems[name] = "无法读取交件，请检查文件类型和读取权限"
+            continue
+        except UnicodeDecodeError:
+            problems[name] = "编码无效，请将文件保存为 UTF-8"
+            continue
+        except (ValueError, RecursionError):
+            problems[name] = "检查 JSON 语法、嵌套深度与重复字段"
             continue
         if not isinstance(data, dict) or data.keys() != wanted.keys():
             problems[name] = "应当仅有这些字段 " + "、".join(wanted)
@@ -86,6 +95,10 @@ def self_test():
         ("等效顺序和换行", {"r3.json": '{"C":"晚班","B":"晚班","A":"早班"}',
                          "pickup.txt": "早班 A 4箱\r\n晚班 B、C 7箱\r\n"}, set()),
         ("仓库单缺失", {"pickup.txt": None}, {"pickup.txt"}),
+        ("仓库单编码错误", {"pickup.txt": b"\xff"}, {"pickup.txt"}),
+        ("排期文件缺失", {"r3.json": None}, {"r3.json"}),
+        ("排期文件编码错误", {"r3.json": b"\xfe"}, {"r3.json"}),
+        ("排期 JSON 语法错误", {"r3.json": "{"}, {"r3.json"}),
         ("分页符不能分隔两条记录", {"pickup.txt": "早班 A 4箱\f晚班 B、C 7箱\n"}, {"pickup.txt"}),
     ]
     failed = 0
@@ -95,11 +108,22 @@ def self_test():
             dest.mkdir()
             for name, value in {**originals, **edits}.items():
                 if value is not None:
-                    (dest / name).write_bytes(value.encode("utf-8"))
+                    (dest / name).write_bytes(value if isinstance(value, bytes) else value.encode("utf-8"))
             errors = check(dest)
             ok = errors.keys() == wanted
+            for name, value in edits.items():
+                message = errors.get(name, "")
+                if value is None:
+                    ok &= "缺少" in message and "JSON" not in message
+                elif isinstance(value, bytes):
+                    ok &= "UTF-8" in message and "JSON" not in message
+                elif name == "pickup.txt":
+                    ok &= "JSON" not in message
+                elif name in wanted:
+                    ok &= "JSON" in message
             failed += int(not ok)
-            print("PASS" if ok else "FAIL", label, "｜", "拒收 " + "、".join(errors) if errors else "通过")
+            outcome = "拒收 " + "、".join(errors) if errors else "通过"
+            print("PASS" if ok else "FAIL", label, "｜", outcome if ok else errors)
     return int(failed > 0)
 
 

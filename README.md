@@ -4,11 +4,13 @@
 
 [![Check Baishi Inn](https://github.com/Class-end/baishi-inn/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Class-end/baishi-inn/actions/workflows/check.yml)　[English](README.en.md) · [MIT](LICENSE) · [版本记录](CHANGELOG.md)
 
-**给 Codex 的中文多智能体协作 Skill。** 交代目标和要求，大掌柜按需自动分工。小事直接办，重要交件请另一位执行者对照原单独立验收。发现差错，退给原作者改，复验后再交付。
+**给 Codex 的中文多智能体协作 Skill。** 交代目标和要求，小事大掌柜直接办。客户端支持派工时，可请另一位执行者对照原单独立验收，发现差错交回修正、复验。只有一位执行者时会标明自检和待复核项。
 
-**[下载 v0.3.0 安装包](https://github.com/Class-end/baishi-inn/releases/download/v0.3.0/baishi-inn-0.3.0-skill.zip)**　[一分钟试用](#一分钟试用) · [挑个案例](examples/README.md) · [十二人图鉴](#十二人图鉴) · [八类客户端](docs/clients.md)
+**[下载 v0.3.1 安装包](https://github.com/Class-end/baishi-inn/releases/download/v0.3.1/baishi-inn-0.3.1-skill.zip)**　[一分钟试用](#一分钟试用) · [挑个案例](examples/README.md) · [十二人图鉴](#十二人图鉴) · [八类客户端](docs/clients.md)
 
 ## 安装
+
+解压后先核对 [NOTICE](skills/baishi-inn/NOTICE) 首行的版本号 **0.3.1**。升级时先把旧版移出技能目录，同一项目只保留一份。
 
 1. 解压安装包，把整个 `baishi-inn/` 放进 Codex 项目的 `.agents/skills/` 目录。无需 Python。
 2. 确认入口为 `.agents/skills/baishi-inn/SKILL.md`。打开该项目，在对话里输入 `$baishi-inn` 选中技能。
@@ -41,7 +43,7 @@ $baishi-inn 请核对模拟报价。
 | 4 个 | 79.20 元 | 78.40 元 | 乙 |
 | 5 个 | 99.00 元 | **101.00 元** | 甲 |
 
-**刁食客 → 经办人**（模拟报价，独立复核原话）
+**刁食客 → 经办人**（[维护者摘录，查看这笔报价](docs/validation.md#一元错价复验)）
 
 > 第五个得另起一箱，乙家货款 93 元，加两箱运费 8 元，合计 101 元。选甲没错，账少算了一元，改完把这行递回来。
 
@@ -49,7 +51,7 @@ $baishi-inn 请核对模拟报价。
 
 接着发 **“乙改为每笔订单只收 4 元运费，两个数量分别核算，哪一行要改选？”** 现在 5 个选乙，花 97 元，比甲省 2 元。4 个的结果保持不变。
 
-[看完整两轮提示词](examples/README.md#采购核价) · [用 Python 复现两种错误](examples/quote/README.md) · [查实测记录](docs/validation.md#一元错价复验)
+[看完整两轮提示词](examples/README.md#采购核价) · [用 Python 复现两种错误](examples/quote/README.md) · [核对原算例](docs/validation.md#一元错价复验) · [看交接复测](docs/validation.md#怎样复核交接)
 
 ## 客栈怎么办事
 
@@ -91,7 +93,7 @@ $baishi-inn 请核对模拟报价。
 
 **找不到技能？** 先查目录是否多套一层、是否打开同一项目，按[客户端指南](docs/clients.md)检查旧副本。识别技能与能否启动多个执行者要分别验证。
 
-**哪里下载案例？** [主分支源码 ZIP](https://github.com/Class-end/baishi-inn/archive/refs/heads/main.zip)含最新练习。安装包只含技能文件。[v0.3.0 的 `baishi-inn-0.3.0-source.zip`](https://github.com/Class-end/baishi-inn/releases/tag/v0.3.0)保留发布时的源码，不含后加的报价程序。
+**哪里下载案例？** [`baishi-inn-0.3.1-source.zip`](https://github.com/Class-end/baishi-inn/releases/download/v0.3.1/baishi-inn-0.3.1-source.zip) 包含全部练习、报价程序和检查器。上方安装包只含技能运行文件。
 
 ## 参与项目
 

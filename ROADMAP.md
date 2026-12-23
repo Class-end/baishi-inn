@@ -2,7 +2,7 @@
 
 [首页](README.md) · [English](#english) · [一起参与](CONTRIBUTING.md) · [版本记录](CHANGELOG.md)
 
-**当前稳定版为 [v0.3.0](https://github.com/Class-end/baishi-inn/releases/tag/v0.3.0)。** 主分支另有[新手练习与报价程序](examples/README.md)。下表是维护方向，优先级随反馈调整，未排发行日期。
+**当前稳定版为 [v0.3.1](https://github.com/Class-end/baishi-inn/releases/tag/v0.3.1)。** 本版包含[新手练习与报价程序](examples/README.md)。下表是维护方向，优先级随反馈调整，未排发行日期。
 
 | 想解决的问题 | 怎样判断有改善 | 可以提供的证据 |
 | --- | --- | --- |
@@ -15,4 +15,4 @@
 
 ## English
 
-[v0.3.0](https://github.com/Class-end/baishi-inn/releases/tag/v0.3.0) is the stable release. Main also has [new exercises](examples/README.en.md). Priorities include installation and removal checks, catching individual errors even when totals match, testing exceptions to past advice, and measuring coordination overhead under comparable conditions. These are proposed directions with no release dates. [Share a case](CONTRIBUTING.md#english).
+[v0.3.1](https://github.com/Class-end/baishi-inn/releases/tag/v0.3.1) is the stable release. This release includes [new exercises](examples/README.en.md). Priorities include installation and removal checks, catching individual errors even when totals match, testing exceptions to past advice, and measuring coordination overhead under comparable conditions. These are proposed directions with no release dates. [Share a case](CONTRIBUTING.md#english).
